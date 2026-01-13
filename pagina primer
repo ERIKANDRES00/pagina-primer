@@ -1,0 +1,77 @@
+<!-- Sección: Productos para Hombres Animados -->
+<section class="productos-hombres">
+  <div class="container">
+    <h2 class="titulo-animado">Productos para Hombres</h2>
+    <div class="productos-grid">
+      {% for product in collections['productos-hombres'].products limit: 4 %}
+        <div class="producto-card animate-on-scroll">
+          <a href="{{ product.url }}">
+            <img src="{{ product.featured_image | img_url: 'medium' }}" alt="{{ product.title }}" class="producto-img">
+            <h3>{{ product.title }}</h3>
+            <p>{{ product.price | money }}</p>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .productos-hombres {
+    padding: 50px 0;
+    background: #f4f4f4; /* Fondo neutro para hombres */
+  }
+  .titulo-animado {
+    text-align: center;
+    font-size: 2rem;
+    animation: fadeIn 1s ease-in;
+  }
+  .productos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+  }
+  .producto-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slideUp 0.8s ease-out forwards;
+  }
+  .producto-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  }
+  .producto-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<script>
+  // Animación al hacer scroll (eficiente con Intersection Observer)
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animationDelay = '0.2s';
+        entry.target.classList.add('visible');
+      }
+    });
+  });
+  document.querySelectorAll('.animate-on-scroll').forEach(card => {
+    observer.observe(card);
+  });
+</script>
